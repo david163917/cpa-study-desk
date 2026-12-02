@@ -1,0 +1,39 @@
+{
+  "name": "cpa-study-desk",
+  "version": "1.1.0",
+  "description": "CPA 個人化題庫與複習系統；Electron 桌面版及跨裝置 PWA",
+  "main": "main.js",
+  "author": "Local User",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac dmg zip",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "tw.local.cpastudydesk",
+    "productName": "CPA Study Desk",
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.education"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}
